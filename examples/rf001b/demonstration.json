@@ -1,0 +1,54 @@
+{
+  "profile": "aural-rf001b-demonstration/1",
+  "claims": {
+    "relationship": "demonstration_only",
+    "timing": "unknown",
+    "audio_to_iq_lineage": "unverified"
+  },
+  "core": {
+    "path": "tests/fixtures/conformance/valid-minimal.aural",
+    "format": "org.aural.audio-evidence",
+    "version": "0.2-draft",
+    "manifest_sha256": "482467136d86ffd6aafc786aa3e9b188286a3a418ad9fefbb010c9f755a846ac",
+    "original_path": "audio/original.wav",
+    "audio_sha256": "125f39eda3fea4265c129447c18ea5a89ed7302255c7a33ef104393c1f716873",
+    "audio_bytes": 52
+  },
+  "attachments": [
+    {
+      "path": "manifest.json",
+      "bytes": 25861,
+      "sha256": "ef818677f21eadb37a53ba27483c7fc74eb42d2d0e39d3180f0392aac7540097"
+    },
+    {
+      "path": "seal.json",
+      "bytes": 2273,
+      "sha256": "e4943daffeb6748b1e4c8d15dd1b0e41f1075f4b422c4c2752a1b5fd904339bc"
+    },
+    {
+      "path": "rx_A.iq.u8",
+      "bytes": 25600,
+      "sha256": "dbd7faa3ec072916a26cae923216394d6638c34783698217a9c9b599ebf02eed"
+    },
+    {
+      "path": "rx_B.iq.u8",
+      "bytes": 25600,
+      "sha256": "54d3fa23c955a9b299397cdf58df3b08822f404064286b8a9c249e1fb43bfe5e"
+    },
+    {
+      "path": "audio_A.s16le",
+      "bytes": 31872,
+      "sha256": "c4b16dfcd02acb5cbd8946614ac678205baad91b471953dae970433f8264c9f1"
+    },
+    {
+      "path": "audio_index.jsonl",
+      "bytes": 29900,
+      "sha256": "f9fadd60c8efee46917d33950379d909a184859030fb765169a423216701b6de"
+    },
+    {
+      "path": "bes_baseline.json",
+      "bytes": 5066,
+      "sha256": "ead788278757d441d75883b5db76806b5c5d858109b763d66466e01cc820efa5"
+    }
+  ]
+}
