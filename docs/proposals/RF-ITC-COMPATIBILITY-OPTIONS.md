@@ -1,0 +1,35 @@
+# RF/ITC compatibility options
+
+**Experimental and non-normative · RF-001A architecture draft.**
+
+## Repository baseline and Core boundary
+
+AURAL checkout `C:CodexLabAuralOpenStandardaural-open-standard`, branch `main` tracking `origin/main`, HEAD `08abcc36c6159fbe0b98287999857d5f971bcf9d`. The initial index and working tree were clean.
+
+The authoritative [Core specification](../SPECIFICATION-0.2-DRAFT.md) defines `org.aural.audio-evidence` at `0.2-draft`. Its [manifest schema](../manifest-0.2.schema.json) is a companion to the prose. The Core package has exactly two ordered regular files in a strict stored ZIP/ZIP64 profile, `manifest.json` and `audio/original.wav`. The asset inventory contains one RIFF/RF64 WAVE original, preserved byte for byte. Raw IQ, additional audio, telemetry, signatures and derivatives have no additional Core entries. Limits include 1 MiB of manifest bytes, depth 32, 8 GiB of original bytes and 8 GiB plus 16 MiB of physical archive bytes.
+
+The exact UTF-8 JCS manifest requires format, version, original path and the sole asset descriptor with byte length and SHA-256. Optional title and source-declared RFC 3339 `recorded_at` carry descriptive metadata. URI-form identifiers scope extension values within the same manifest restrictions, including safe integer JSON numbers. A reader accepts unknown optional extensions without interpreting them and rejects unsupported critical extensions and undeclared Core members. No extension is standardized for Core 0.2.
+
+A conforming Core Reader checks the archive structure and size bounds, manifest syntax and canonicality, asset size, WAVE identifier bytes, ZIP CRC32 and SHA-256 before reporting integrity success. Extraction is optional. Positive and negative cases apply as documented. Draft 0.1 support is optional with a distinct result. The [conformance guide](../CONFORMANCE.md) and [public kit](../CONFORMANCE-KIT.md) describe the test requirements. The 33 required public cases are a subset of the complete requirements. The separately versioned [detached signature profile](../PROVENANCE-SIGNATURE-1-DRAFT.md) binds an assertion to Core format/version, manifest digest, WAV path, digest and size. The [signed-event graph](../SIGNED-EVENT-GRAPH-1-EXPERIMENTAL.md) evaluates supplied lineage separately. Neither profile provides a generic RF attachment contract or trusted capture time.
+
+## Options
+
+| Dimension | A — Linked evidence | B — Future multi-asset package |
+| --- | --- | --- |
+| Backward compatibility | Pair a byte-identical Core package with an external association record and datasets. Core tools verify the package as today. | Give the archive a distinct version/profile and unambiguous dispatch. A Core 0.2 reader rejects additional entries. A future wrapper could include an intact Core package for extraction and verification. |
+| Independent verification | Identify the parent by format/version, manifest digest and WAV digest/length. Optionally pin the exact archive bytes. Independently hash the linkage record and attachments against a trusted receipt or future signature. | Verify a bounded manifest inventory and hash each entry independently. If wrapping Core, verify the inner package under its own rules. Bind signatures to the specified version and exact inventory. |
+| Missing/unavailable | Report missing, inaccessible, unsupported and mismatched attachments separately from Core integrity. Preserve intentionally unavailable data and its reason. | A missing declared internal asset makes the package incomplete or invalid under its future policy. Any permitted external reference or deliberate omission needs explicit semantics. |
+| Resource limits | Set independent limits for linkage metadata, nesting, number of attachments, individual and aggregate bytes, and time. Stream hashes, and keep resolution offline by default. | Bound entry count, path length, total bytes, per-entry size, parsing depth and processing time before extraction. Specify ZIP64 and any compression bounds explicitly. |
+| Security | Use trusted local roots, safe relative paths and stable handles. Treat locators as untrusted. Detect substitution by validating against an authenticated or independently supplied digest. Address optional network retrieval, privacy and redirects before enabling remote resolution. | Define strict entry names and disallow traversal, duplicates, links, overlapping records and conflicting metadata. Compression or nested archives would need explicit limits. Bind verification to the same bytes consumed by downstream tools. |
+| Implementation complexity | Small separate verifier or manual audit for a prototype. Requires coordination when distributing several files. | Higher initial cost for archive grammar, tooling, adversarial validation and independent implementations. Simplifies transport once specified. |
+| Migration/version negotiation | Version the association record independently. Preserve bytes and native metadata. Unsupported link versions or required capabilities yield an explicit link status while Core has its own result. | Map the same content identities and ranges into the new inventory and preserve legacy receipts or signed claims. Dispatch by identifier and version. Set downgrade behavior before rollout. |
+
+## Recommendation and migration
+
+Begin with Option A and local, read-only inspection of existing evidence. An association record can identify an unchanged Core package when a suitable WAV exists, plus an intact DeltaBox session or specific external assets. DeltaBox's raw PCM cannot be inserted directly as the Core original. If a WAV is produced for an experiment, preserve the PCM separately and identify the wrapping operation in lineage. Publish no new Core extension requirement. Keep per-asset results and clock uncertainty separate.
+
+Carry stable identities, digest and length pairs, original ranges and native metadata forward if portability requires Option B. Retain the original link receipt as evidence of the association. A versioned larger archive needs a separate review before any conformance claims.
+
+Open decisions include record canonicalization and receipt trust, whether to pin logical Core identity or the complete archive, link resolution and sharing policy, missing-data semantics, portable archive budgets, and evidence timing precision. Preserve private locators and hardware identifiers under an explicit sharing policy. Detector schema and measurement validity await independent review.
+
+After proposal review against DeltaBox development progress, the smallest candidate milestone is a manual, offline binding of one existing Core WAV package and one archived DeltaBox capture with a documented relationship. Independently verify the parent and external byte hashes, trace one audio span to its IQ interval where covered, and record uncertainty and one missing-attachment outcome. If no suitable Core WAV shares the session, first review a transparently derived WAV or choose a different capture. This draft leaves the milestone decision to that review.
